@@ -1,0 +1,39 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kronplatz — mapa okolicy</title><meta name="theme-color" content="#17212b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root{color-scheme:dark;--p:#17212b;--l:#33434f;--t:#eef4f7;--a:#8fd0f0}
+html,body,#map{margin:0;height:100%;font:15px/1.4 system-ui,sans-serif;color:var(--t);background:var(--p)}
+#top{position:fixed;z-index:2;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 8px 0;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.row{display:flex;gap:8px;overflow-x:auto;pointer-events:auto}
+#tools,#ski{justify-content:flex-end;flex-wrap:wrap}
+button,.btn{min-height:46px;padding:0 16px;border-radius:23px;border:1px solid var(--l);background:var(--p);color:var(--t);font:inherit;white-space:nowrap;cursor:pointer;flex:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button[aria-pressed=true]{background:var(--a);color:#0b2533}
+[hidden]{display:none!important}
+#sos{position:fixed;z-index:2;left:10px;bottom:calc(34px + env(safe-area-inset-bottom));background:#c62828;font-weight:700;width:64px;height:64px;border-radius:50%;padding:0}
+#msg{position:fixed;z-index:2;left:84px;right:10px;bottom:calc(36px + env(safe-area-inset-bottom));max-width:460px;background:var(--p);padding:8px 12px;border-radius:12px;font-size:13px;max-height:22vh;overflow:auto}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:16px;max-width:min(440px,90vw)}
+dialog a{color:var(--a)}dialog .btn{color:var(--t);width:100%;margin-top:8px}
+.town{min-height:34px;padding:0 10px;font-size:13px}
+.poi{border-color:var(--a);font-weight:600}
+.maplibregl-popup-content{background:var(--p);color:var(--t)}
+</style></head><body>
+<div id="map"></div>
+<div id="top"><div class="row" id="towns"></div>
+<div class="row" id="tools"><button id="sat" aria-pressed="false">Satelita</button><button id="drone" aria-pressed="true">Strefy dronowe: wł.</button><button id="info">Przepisy</button></div>
+<div class="row" id="ski" hidden><button data-k="downhill" aria-pressed="true">Zjazdowe</button><button data-k="nordic" aria-pressed="false">Biegowe</button><button id="back">Wróć do mapy</button></div></div>
+<button id="sos">SOS</button><div id="msg" role="status">Ładowanie mapy…</div>
+<dialog id="dSos"><h2>Pomoc: 112</h2><a class="btn" href="tel:112" style="background:#c62828">Zadzwoń pod 112</a>
+<p>Apartament Ciasa Fordi<br>Str. Ras Costa 16, San Vigilio di Marebbe</p>
+<p id="pos">Twoje współrzędne nie są jeszcze pobrane.</p><button class="btn" id="loc">Udostępnij moją lokalizację</button>
+<form method="dialog"><button class="btn">Zamknij</button></form></dialog>
+<dialog id="dInfo"><h2>Drony — stan na 26.12.2026</h2>
+<p>Parki przyrody w Południowym Tyrolu (Fanes-Sennes-Braies, Puez-Odle, Tre Cime): źródła wtórne podają zakaz lotów. Park Dolomiti d’Ampezzo: wymagana pisemna zgoda parku. Dla Vedrette di Ries-Aurina nie znalazłem osobnego potwierdzenia — sprawdź w parku.</p>
+<p>ENAC: przed każdym lotem sprawdź strefy na D-Flight; wymagana rejestracja operatora zależnie od drona. Zasady parku obowiązują obok stref D-Flight — w razie wątpliwości nie lataj.</p>
+<p><b>Ta warstwa pokazuje granice parków, nie wszystkie strefy zakazu. Nie zastępuje weryfikacji.</b></p>
+<p><a href="https://www.d-flight.it/new_portal/" target="_blank">D-Flight</a> · <a href="https://www.enac.gov.it/sicurezza-aerea/droni/zone-geografiche-space/" target="_blank">ENAC</a> · <a href="https://nature-parks.province.bz.it/en/fanes-sennes-prags-fanes-senes-braies-nature-park" target="_blank">Parki prowincji Bolzano</a></p>
+<form method="dialog"><button class="btn">Zamknij</button></form></dialog>
+<script src="geo.js"></script><script src="app.js"></script></body></html>
